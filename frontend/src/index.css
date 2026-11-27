@@ -1,0 +1,94 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+  body {
+    font-family: 'Inter', system-ui, sans-serif;
+    background-color: #faf8f2;
+    color: #33312f;
+  }
+  h1, h2, h3, h4 {
+    font-family: 'Fraunces', Georgia, serif;
+    letter-spacing: -0.01em;
+  }
+  ::selection {
+    background-color: #dc9d7c;
+    color: #141312;
+  }
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-full font-medium transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-400 focus-visible:ring-offset-2 focus-visible:ring-offset-ivory-100 disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+  .btn-primary {
+    @apply btn bg-charcoal-700 text-ivory-50 px-5 py-2.5 text-sm hover:bg-charcoal-600 active:scale-[0.98] shadow-soft;
+  }
+  .btn-accent {
+    @apply btn bg-accent-500 text-white px-5 py-2.5 text-sm hover:bg-accent-600 active:scale-[0.98] shadow-soft;
+  }
+  .btn-secondary {
+    @apply btn bg-ivory-50 text-charcoal-600 px-5 py-2.5 text-sm border border-taupe-100 hover:bg-ivory-200 hover:border-taupe-200 active:scale-[0.98];
+  }
+  .btn-ghost {
+    @apply btn text-charcoal-500 px-4 py-2 text-sm hover:bg-ivory-200 hover:text-charcoal-700;
+  }
+  .btn-sm {
+    @apply px-3.5 py-2 text-xs;
+  }
+  .card {
+    @apply bg-white rounded-xl2 border border-taupe-100/70 shadow-soft;
+  }
+  .chip {
+    @apply inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-medium transition-all duration-200;
+  }
+  .chip-default {
+    @apply chip bg-ivory-200 text-taupe-500 border border-taupe-100;
+  }
+  .chip-active {
+    @apply chip bg-charcoal-700 text-ivory-50 border border-charcoal-700;
+  }
+  .chip-sage {
+    @apply chip bg-sage-100 text-sage-600 border border-sage-200;
+  }
+  .input {
+    @apply w-full rounded-xl2 border border-taupe-100 bg-ivory-50 px-4 py-2.5 text-sm text-charcoal-600 placeholder:text-taupe-300 transition-all duration-200 focus:outline-none focus:border-accent-300 focus:bg-white focus:ring-2 focus:ring-accent-100;
+  }
+  .label {
+    @apply block text-xs font-semibold uppercase tracking-wider text-taupe-400 mb-2;
+  }
+  .section-title {
+    @apply text-xl font-semibold text-charcoal-700;
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #d8cdbe;
+  border-radius: 999px;
+  border: 2px solid #faf8f2;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #bfae98;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}

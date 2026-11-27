@@ -1,0 +1,352 @@
+[
+  {
+    "id": "w1",
+    "name": "Cotton Crew Tee",
+    "image": "https://images.pexels.com/photos/18257675/pexels-photo-18257675.jpeg?auto=compress&cs=tinysrgb&h=650&w=940",
+    "category": "Tops",
+    "subcategory": "T-shirt",
+    "colors": [
+      "White"
+    ],
+    "hex_code": "#f7f5ef",
+    "pattern": "Solid",
+    "style": "Minimalist",
+    "formality": "Casual",
+    "season": "All Season",
+    "dateAdded": "2026-10-12",
+    "favorite": true,
+    "versatility": 92,
+    "compatibleWith": [
+      "w2",
+      "w5",
+      "w6",
+      "w7",
+      "w8",
+      "w9",
+      "w11",
+      "w12"
+    ],
+    "timesUsed": 18,
+    "confidence": 0.95,
+    "is_user_corrected": false
+  },
+  {
+    "id": "w2",
+    "name": "Straight Leg Denim",
+    "image": "https://images.pexels.com/photos/7764613/pexels-photo-7764613.jpeg?auto=compress&cs=tinysrgb&h=650&w=940",
+    "category": "Bottoms",
+    "subcategory": "Jeans",
+    "colors": [
+      "Denim"
+    ],
+    "hex_code": "#4a6585",
+    "pattern": "Solid",
+    "style": "Casual",
+    "formality": "Casual",
+    "season": "All Season",
+    "dateAdded": "2026-10-10",
+    "favorite": false,
+    "versatility": 88,
+    "compatibleWith": [
+      "w1",
+      "w3",
+      "w4",
+      "w5",
+      "w8",
+      "w9",
+      "w11",
+      "w12"
+    ],
+    "timesUsed": 22,
+    "confidence": 0.92,
+    "is_user_corrected": false
+  },
+  {
+    "id": "w3",
+    "name": "Breton Stripe Top",
+    "image": "https://images.pexels.com/photos/30696578/pexels-photo-30696578.jpeg?auto=compress&cs=tinysrgb&h=650&w=940",
+    "category": "Tops",
+    "subcategory": "Shirt",
+    "colors": [
+      "Ivory",
+      "Navy"
+    ],
+    "hex_code": "#f0ece0",
+    "pattern": "Striped",
+    "style": "Classic",
+    "formality": "Casual",
+    "season": "All Season",
+    "dateAdded": "2026-10-08",
+    "favorite": true,
+    "versatility": 79,
+    "compatibleWith": [
+      "w2",
+      "w5",
+      "w6",
+      "w8",
+      "w12"
+    ],
+    "timesUsed": 11,
+    "confidence": 0.91,
+    "is_user_corrected": false
+  },
+  {
+    "id": "w4",
+    "name": "Boucle Knit Sweater",
+    "image": "https://images.pexels.com/photos/14642651/pexels-photo-14642651.jpeg?auto=compress&cs=tinysrgb&h=650&w=940",
+    "category": "Tops",
+    "subcategory": "Sweater",
+    "colors": [
+      "Cream",
+      "Beige"
+    ],
+    "hex_code": "#efe7d6",
+    "pattern": "Textured",
+    "style": "Minimalist",
+    "formality": "Smart Casual",
+    "season": "Autumn",
+    "dateAdded": "2026-10-05",
+    "favorite": false,
+    "versatility": 74,
+    "compatibleWith": [
+      "w2",
+      "w6",
+      "w8",
+      "w12"
+    ],
+    "timesUsed": 7,
+    "confidence": 0.88,
+    "is_user_corrected": false
+  },
+  {
+    "id": "w5",
+    "name": "Tailored Black Blazer",
+    "image": "https://images.pexels.com/photos/19807757/pexels-photo-19807757.jpeg?auto=compress&cs=tinysrgb&h=650&w=940",
+    "category": "Outerwear",
+    "subcategory": "Blazer",
+    "colors": [
+      "Black"
+    ],
+    "hex_code": "#1c1b1a",
+    "pattern": "Solid",
+    "style": "Classic",
+    "formality": "Formal",
+    "season": "All Season",
+    "dateAdded": "2026-09-28",
+    "favorite": true,
+    "versatility": 86,
+    "compatibleWith": [
+      "w1",
+      "w3",
+      "w7",
+      "w8",
+      "w11",
+      "w12"
+    ],
+    "timesUsed": 14,
+    "confidence": 0.94,
+    "is_user_corrected": false
+  },
+  {
+    "id": "w6",
+    "name": "Classic Trench Coat",
+    "image": "https://images.pexels.com/photos/32692474/pexels-photo-32692474.jpeg?auto=compress&cs=tinysrgb&h=650&w=940",
+    "category": "Outerwear",
+    "subcategory": "Coat",
+    "colors": [
+      "Beige",
+      "Camel"
+    ],
+    "hex_code": "#e3dac6",
+    "pattern": "Solid",
+    "style": "Classic",
+    "formality": "Smart Casual",
+    "season": "Autumn",
+    "dateAdded": "2026-09-24",
+    "favorite": false,
+    "versatility": 81,
+    "compatibleWith": [
+      "w1",
+      "w3",
+      "w4",
+      "w8",
+      "w11",
+      "w12"
+    ],
+    "timesUsed": 9,
+    "confidence": 0.9,
+    "is_user_corrected": false
+  },
+  {
+    "id": "w7",
+    "name": "Leather Moto Jacket",
+    "image": "https://images.pexels.com/photos/39202949/pexels-photo-39202949.jpeg?auto=compress&cs=tinysrgb&h=650&w=940",
+    "category": "Outerwear",
+    "subcategory": "Jacket",
+    "colors": [
+      "Black"
+    ],
+    "hex_code": "#1c1b1a",
+    "pattern": "Solid",
+    "style": "Streetwear",
+    "formality": "Smart Casual",
+    "season": "Autumn",
+    "dateAdded": "2026-09-20",
+    "favorite": true,
+    "versatility": 70,
+    "compatibleWith": [
+      "w1",
+      "w2",
+      "w8",
+      "w9"
+    ],
+    "timesUsed": 6,
+    "confidence": 0.93,
+    "is_user_corrected": false
+  },
+  {
+    "id": "w8",
+    "name": "White Minimal Sneakers",
+    "image": "https://images.pexels.com/photos/18110858/pexels-photo-18110858.jpeg?auto=compress&cs=tinysrgb&h=650&w=940",
+    "category": "Footwear",
+    "subcategory": "Sneakers",
+    "colors": [
+      "White"
+    ],
+    "hex_code": "#f7f5ef",
+    "pattern": "Solid",
+    "style": "Minimalist",
+    "formality": "Casual",
+    "season": "All Season",
+    "dateAdded": "2026-09-15",
+    "favorite": true,
+    "versatility": 90,
+    "compatibleWith": [
+      "w1",
+      "w2",
+      "w3",
+      "w4",
+      "w5",
+      "w6",
+      "w9",
+      "w11",
+      "w12"
+    ],
+    "timesUsed": 26,
+    "confidence": 0.96,
+    "is_user_corrected": false
+  },
+  {
+    "id": "w9",
+    "name": "Leather Ankle Boots",
+    "image": "https://images.pexels.com/photos/26851199/pexels-photo-26851199.jpeg?auto=compress&cs=tinysrgb&h=650&w=940",
+    "category": "Footwear",
+    "subcategory": "Boots",
+    "colors": [
+      "Brown"
+    ],
+    "hex_code": "#6b4e35",
+    "pattern": "Solid",
+    "style": "Classic",
+    "formality": "Smart Casual",
+    "season": "Autumn",
+    "dateAdded": "2026-09-10",
+    "favorite": false,
+    "versatility": 64,
+    "compatibleWith": [
+      "w1",
+      "w2",
+      "w6",
+      "w8",
+      "w12"
+    ],
+    "timesUsed": 8,
+    "confidence": 0.89,
+    "is_user_corrected": false
+  },
+  {
+    "id": "w10",
+    "name": "Pleated Midi Skirt",
+    "image": "https://images.pexels.com/photos/19097370/pexels-photo-19097370.jpeg?auto=compress&cs=tinysrgb&h=650&w=940",
+    "category": "Bottoms",
+    "subcategory": "Skirt",
+    "colors": [
+      "Charcoal"
+    ],
+    "hex_code": "#3a3a3a",
+    "pattern": "Textured",
+    "style": "Contemporary",
+    "formality": "Smart Casual",
+    "season": "All Season",
+    "dateAdded": "2026-09-05",
+    "favorite": false,
+    "versatility": 68,
+    "compatibleWith": [
+      "w1",
+      "w4",
+      "w5",
+      "w8",
+      "w9"
+    ],
+    "timesUsed": 5,
+    "confidence": 0.87,
+    "is_user_corrected": false
+  },
+  {
+    "id": "w11",
+    "name": "Linen Wrap Dress",
+    "image": "https://images.pexels.com/photos/6311663/pexels-photo-6311663.jpeg?auto=compress&cs=tinysrgb&h=650&w=940",
+    "category": "Dresses",
+    "subcategory": "Dress",
+    "colors": [
+      "Sage"
+    ],
+    "hex_code": "#a8b69e",
+    "pattern": "Solid",
+    "style": "Minimalist",
+    "formality": "Smart Casual",
+    "season": "Summer",
+    "dateAdded": "2026-08-30",
+    "favorite": true,
+    "versatility": 62,
+    "compatibleWith": [
+      "w5",
+      "w6",
+      "w8",
+      "w9"
+    ],
+    "timesUsed": 8,
+    "confidence": 0.92,
+    "is_user_corrected": false
+  },
+  {
+    "id": "w12",
+    "name": "Wide Leg Trousers",
+    "image": "https://images.pexels.com/photos/6311652/pexels-photo-6311652.jpeg?auto=compress&cs=tinysrgb&h=650&w=940",
+    "category": "Bottoms",
+    "subcategory": "Trousers",
+    "colors": [
+      "Camel"
+    ],
+    "hex_code": "#c19a6b",
+    "pattern": "Solid",
+    "style": "Contemporary",
+    "formality": "Smart Casual",
+    "season": "All Season",
+    "dateAdded": "2026-08-25",
+    "favorite": true,
+    "versatility": 84,
+    "compatibleWith": [
+      "w1",
+      "w3",
+      "w4",
+      "w5",
+      "w6",
+      "w8",
+      "w9"
+    ],
+    "timesUsed": 15,
+    "confidence": 0.94,
+    "is_user_corrected": false
+  }
+]

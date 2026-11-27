@@ -1,0 +1,133 @@
+{
+  "dataset": "Polyvore Outfits",
+  "split": "DISJOINT",
+  "samples": {
+    "train": 10000,
+    "validation": 2000,
+    "test": 2000
+  },
+  "validation": {
+    "RandomForest": {
+      "accuracy": 0.5615,
+      "precision": 0.5975,
+      "recall": 0.377,
+      "f1_macro": 0.546,
+      "roc_auc": 0.5895,
+      "pr_auc": 0.6139,
+      "confusion_matrix": [
+        [
+          746,
+          254
+        ],
+        [
+          623,
+          377
+        ]
+      ],
+      "inference_time_ms_per_sample": 0.0577,
+      "model_size_kb": 3070.55
+    },
+    "LogisticRegression": {
+      "accuracy": 0.5625,
+      "precision": 0.5723,
+      "recall": 0.495,
+      "f1_macro": 0.5605,
+      "roc_auc": 0.5969,
+      "pr_auc": 0.6109,
+      "confusion_matrix": [
+        [
+          630,
+          370
+        ],
+        [
+          505,
+          495
+        ]
+      ],
+      "inference_time_ms_per_sample": 0.001,
+      "model_size_kb": 1.5
+    },
+    "XGBoost": {
+      "accuracy": 0.572,
+      "precision": 0.5831,
+      "recall": 0.505,
+      "f1_macro": 0.5701,
+      "roc_auc": 0.5987,
+      "pr_auc": 0.6204,
+      "confusion_matrix": [
+        [
+          639,
+          361
+        ],
+        [
+          495,
+          505
+        ]
+      ],
+      "inference_time_ms_per_sample": 0.0038,
+      "model_size_kb": 336.0
+    }
+  },
+  "test": {
+    "RandomForest": {
+      "accuracy": 0.562,
+      "precision": 0.5822,
+      "recall": 0.439,
+      "f1_macro": 0.5553,
+      "roc_auc": 0.5808,
+      "pr_auc": 0.5887,
+      "confusion_matrix": [
+        [
+          685,
+          315
+        ],
+        [
+          561,
+          439
+        ]
+      ],
+      "inference_time_ms_per_sample": 0.0533,
+      "model_size_kb": 3070.55
+    },
+    "LogisticRegression": {
+      "accuracy": 0.557,
+      "precision": 0.556,
+      "recall": 0.566,
+      "f1_macro": 0.557,
+      "roc_auc": 0.5758,
+      "pr_auc": 0.5776,
+      "confusion_matrix": [
+        [
+          548,
+          452
+        ],
+        [
+          434,
+          566
+        ]
+      ],
+      "inference_time_ms_per_sample": 0.0009,
+      "model_size_kb": 1.5
+    },
+    "XGBoost": {
+      "accuracy": 0.557,
+      "precision": 0.5642,
+      "recall": 0.501,
+      "f1_macro": 0.5556,
+      "roc_auc": 0.5858,
+      "pr_auc": 0.5966,
+      "confusion_matrix": [
+        [
+          613,
+          387
+        ],
+        [
+          499,
+          501
+        ]
+      ],
+      "inference_time_ms_per_sample": 0.0035,
+      "model_size_kb": 336.0
+    }
+  }
+}

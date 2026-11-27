@@ -1,0 +1,30 @@
+{
+  "name": "Alex Morgan",
+  "email": "alex.morgan@university.edu",
+  "avatar": "https://images.pexels.com/photos/1036623/pexels-photo-1036623.jpeg?auto=compress&cs=tinysrgb&h=300&w=300",
+  "joined": "September 2026",
+  "preferredStyles": [
+    "Minimalist",
+    "Smart Casual",
+    "Classic"
+  ],
+  "favoriteColors": [
+    "White",
+    "Navy",
+    "Black",
+    "Sage",
+    "Camel"
+  ],
+  "occasions": [
+    "Work",
+    "Casual",
+    "College"
+  ],
+  "climate": "Temperate (Four seasons)",
+  "wardrobePrivacy": "Private",
+  "notifications": {
+    "weeklyDigest": true,
+    "gapAlerts": true,
+    "outfitIdeas": true
+  }
+}

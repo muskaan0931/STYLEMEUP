@@ -1,0 +1,35 @@
+# Virtual Environment & Python Caches
+backend/.venv/
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.pytest_cache/
+
+# Node & Frontend Build
+frontend/node_modules/
+node_modules/
+frontend/dist/
+dist/
+.vite/
+*.log
+
+# Heavy Datasets & Image Libraries (Polyvore & Fashion Products)
+backend/data/polyvore_outfits/
+backend/data/fashion_products/
+backend/data/user_wardrobe_images/
+backend/data/uploads/
+backend/data/tryon/*
+!backend/data/tryon/.gitkeep
+
+# Temp uploads & SQLite Journals
+.tmp.driveupload/
+*.sqlite3-journal
+
+# OS & IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

@@ -1,0 +1,7 @@
+[
+  {"id":"sim-footwear","category":"Footwear","name":"Classic leather loafers","colors":["Black"],"style":"Classic","formality":"Formal","pattern":"Solid","reason":"Adds a formal footwear profile that can be evaluated against owned tops, bottoms, dresses and outerwear."},
+  {"id":"sim-white-shirt","category":"Tops","name":"Crisp white shirt","colors":["White"],"style":"Classic","formality":"Smart Casual","pattern":"Solid","reason":"Adds a neutral smart-casual top profile for combinations with owned bottoms and footwear."},
+  {"id":"sim-blazer","category":"Outerwear","name":"Navy blazer","colors":["Navy"],"style":"Smart Casual","formality":"Smart Casual","pattern":"Solid","reason":"Adds a structured layer and is evaluated virtually with the same scorer as owned items."},
+  {"id":"sim-trouser","category":"Bottoms","name":"Dark tailored trousers","colors":["Charcoal"],"style":"Contemporary","formality":"Formal","pattern":"Solid","reason":"Adds a formal bottom profile to test incremental outfit coverage."},
+  {"id":"sim-sneaker","category":"Footwear","name":"Neutral minimalist sneakers","colors":["White"],"style":"Minimalist","formality":"Casual","pattern":"Solid","reason":"Adds a casual footwear profile for owned tops, bottoms and dresses."}
+]

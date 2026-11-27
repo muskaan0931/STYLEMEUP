@@ -1,0 +1,14 @@
+fastapi
+uvicorn
+pydantic
+numpy==2.3.5
+scikit-learn==1.8.0
+opencv-python
+pillow
+python-multipart
+requests
+pytest
+pandas
+httpx
+torch
+torchvision
