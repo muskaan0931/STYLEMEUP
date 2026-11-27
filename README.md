@@ -1,161 +1,159 @@
-# STYLEMEUP — AI-Powered Personal Wardrobe Intelligence Platform
+STYLEMEUP — AI-Powered Personal Wardrobe Intelligence Platform
+STYLEMEUP is an intelligent personal wardrobe management and outfit recommendation platform built with React, TypeScript, Vite, Tailwind CSS, FastAPI, PyTorch, XGBoost, and Scikit-learn.
 
-STYLEMEUP is an intelligent wardrobe management and outfit recommendation platform built with **React, TypeScript, Vite, Tailwind CSS, FastAPI, PyTorch, XGBoost, and Scikit-learn**.
+The platform combines garment image ingestion, computer-vision processing, perceptual colour analysis, visual embeddings, duplicate detection, a four-model outfit compatibility suite, weather-aware recommendations, 13 occasion profiles, wardrobe gap analysis, and a computer-vision-based virtual try-on preview.
+Implementation note: The current virtual try-on implementation is a local computer-vision visualisation preview. It is not a completed photorealistic diffusion-based try-on system.
 
-The platform provides multimodal computer vision, mobile camera capture, CIELAB perceptual color processing, deep visual embeddings, duplicate detection, a 4-model outfit compatibility suite (Outfit Transformer, XGBoost, Random Forest, Logistic Regression), live weather-aware recommendations via Open-Meteo, 13 configurable occasion rules, an AI Virtual Try-On studio, and data-driven intelligent gap analysis.
-
----
-
-## 1. System Architecture
-
-```text
-React / Vite UI (Tailwind CSS)
-   │
-   ├── Mobile Camera Stream (getUserMedia / rear-camera ideal + environment fallback)
-   ├── Real-Time Client-Side Image Quality Checks (Blur, Lighting, Resolution)
-   ├── Visual Duplicate Garment Detection Warning (Cosine similarity >= 88%)
-   ├── 4-Model Compatibility Selector:
-   │    ├── Outfit Transformer (PyTorch Attention + Mismatch Detection)
-   │    ├── XGBoost (Gradient Boosted Decision Trees on Polyvore DISJOINT)
-   │    ├── Random Forest (200 Trees Ensemble)
-   │    └── Logistic Regression (Linear Baseline)
-   ├── Live Weather Widget (Open-Meteo API, Geocoding, GPS Location Sync)
-   ├── 13 Occasion Rules Engine (College, Presentation, Interview, Meeting, Dinner, etc.)
-   ├── AI Virtual Try-On Studio (Photo upload, wardrobe garment picker, async job queue)
-   ├── Intelligent Wardrobe Gap Analysis (Dynamic Candidate Generator & Utility Score)
-   ├── X-Session-ID (Isolated session storage in SQLite)
-   ▼
+1. System Architecture
+React 18 + TypeScript + Vite + Tailwind CSS
+   |
+   |-- Dashboard, Wardrobe, Add Clothing, Outfit Studio
+   |-- Saved Outfits, Style Insights, Gap Analysis, Virtual Try-On
+   |-- Client-side image checks and user interaction
+   |
+   | HTTP / JSON
+   v
 FastAPI Backend (Uvicorn)
-   ├── SQLite Persistence (stylemeup.sqlite3)
-   │    └── Sessions, Wardrobe Items, Saved Outfits, Ratings/Feedback, Dismissed Gaps
-   │
-   ├── Computer Vision Subsystem:
-   │    ├── Foreground Segmentation (Combined HSV & Adaptive Otsu Masking)
-   │    ├── Perceptual Color Extraction (Standardized CIELAB ΔE 1976 Uniform Distance)
-   │    ├── Multi-Task Garment Intelligence (Category, Subcategory, Style, Season)
-   │    ├── Deep Visual Embeddings & L2-Normalized Cosine Similarity (Duplicate Detection)
-   │    └── Explicit Attribute Provenance Tracking ('predicted' vs 'derived')
-   │
-   ├── 4-Model Compatibility Subsystem:
-   │    ├── Multimodal Outfit Transformer (PyTorch Self-Attention on Polyvore DISJOINT)
-   │    ├── Pairwise Attention Mismatch Detection (Identifies conflicting garments)
-   │    ├── XGBoost Classifier (Sequential gradient boosted trees optimizing binary logloss)
-   │    ├── Random Forest Baseline (200 Trees on Polyvore Features)
-   │    └── Logistic Regression Linear Baseline
-   │
-   ├── Weather & Occasion Recommender:
-   │    ├── Live Open-Meteo Integration (Temperature, Feels-Like, Precipitation, Wind)
-   │    ├── Configurable Occasion Engine (13 distinct dress-codes & formality ranges)
-   │    ├── Transparent Combined Ranking: 50% Compatibility + 30% Occasion + 20% Weather
-   │    └── Strictly Owned Wardrobe Items Only
-   │
-   ├── AI Virtual Try-On Engine:
-   │    ├── Image Validation (Resolution, Aspect Ratio, Supported Categories)
-   │    ├── Hardware Diagnostic Detector (CUDA GPU vs CPU Preview Mode)
-   │    ├── Asynchronous Job State Machine (queued -> processing -> completed / failed)
-   │    └── Session-Scoped Private Image Storage & 1-Click Permanent Deletion
-   │
-   └── Intelligent Wardrobe Gap Analysis:
-        ├── Dynamic Weakness Detection (Category Voids, Palette Imbalance, Occasion Gaps)
-        ├── Hypothetical Candidate Generator (Explicitly stamped "HYPOTHETICAL — NOT OWNED")
-        ├── True Combinatorial Compatibility Simulation via ML Models
-        └── Configurable Wardrobe Utility Score (40% Outfits, 25% Occasion, 20% Weather, 15% Versatility)
-```
+   |
+   |-- API routes: wardrobe, outfits, gaps, weather, CV,
+   |   profile, insights, try-on, and health
+   |
+   |-- Computer Vision
+   |   |-- HSV masking + adaptive Otsu segmentation
+   |   |-- CIELAB colour extraction and CIE76 Delta-E
+   |   |-- Visual embeddings and cosine similarity
+   |   |-- Garment attribute inference and duplicate warnings
+   |
+   |-- Intelligence Services
+   |   |-- Logistic Regression
+   |   |-- Random Forest
+   |   |-- XGBoost
+   |   |-- Outfit Transformer (PyTorch)
+   |   |-- Outfit recommendation and gap analysis
+   |
+   |-- Context
+   |   |-- Open-Meteo weather and geocoding
+   |   |-- 13 occasion profiles and contextual rules
+   |
+   |-- SQLite persistence and session-scoped application data
+Technology Stack
+Layer	Technology
+Frontend	React 18, TypeScript, Vite
+Styling	Tailwind CSS
+Backend	Python, FastAPI, Uvicorn
+Deep learning	PyTorch
+Machine learning	Scikit-learn, XGBoost
+Database	SQLite
+Weather	Open-Meteo API
 
----
 
-## 2. Dataset & Split Disclosure
+2. Computer Vision and Garment Intelligence
+The garment-ingestion workflow converts uploaded clothing images into structured wardrobe information.
+- Image quality: blur, exposure and resolution checks.
+- Foreground segmentation: combined HSV colour masking and adaptive Otsu thresholding.
+- Perceptual colour: CIELAB representation with CIE76 Delta-E distance.
+- Visual representation: L2-normalised image embeddings.
+- Duplicate detection: cosine similarity of at least 0.88 triggers a redundancy warning.
+- Garment attributes: category, subcategory, style and season, with predicted and derived provenance distinguished.
+A separate garment-classification experiment used 4,000 labelled image records; 3,996 were embedded successfully. The reported test accuracy was 77.33%, with 0.6675 macro-F1.
+3. Dataset and Split Disclosure
+Polyvore Outfits
+The outfit compatibility subsystem uses the Polyvore Outfits dataset and its DISJOINT split.
+- Training: 10,000 samples.
+- Validation: 2,000 samples.
+- Held-out test: 2,000 balanced compatibility pairs.
+- The DISJOINT protocol is used to reduce item/outfit leakage across partitions.
+Fashion Product Images (Small)
+Fashion Product Images (Small) supplies labelled garment records for the garment-classification experiment. Labels are derived from styles.csv.
+DeepFashion2
+DeepFashion2 is not included, trained, or required by the current project.
+4. Four-Model Compatibility Evaluation
+The team presentation reports the following accuracy and ROC-AUC values for the held-out Polyvore Outfits DISJOINT evaluation (2,000 balanced pairs).
+Model	Accuracy	ROC-AUC
+Logistic Regression	65.70%	0.6758
+Random Forest (200 trees)	66.20%	0.6808
+XGBoost	65.70%	0.6858
+Outfit Transformer (PyTorch Attention)	81.20%	0.8670
 
-- **Polyvore Outfits** (`backend/data/polyvore_outfits/`):
-  - Strictly trained and evaluated on the official **DISJOINT** split (`disjoint/compatibility_train.txt`, `compatibility_valid.txt`, `compatibility_test.txt`, `train.json`, `valid.json`, `test.json`).
-  - Item and outfit leakage are strictly prevented across splits.
-  - Held-out test set is kept completely isolated during model training and selection.
-- **Fashion Product Images (Small)** (`backend/data/fashion_products/`): Labels derived from `styles.csv` for multi-task attribute prediction and visual embeddings.
-- **DeepFashion2 Disclosure:** DeepFashion2 is **not included, trained, or required**.
 
----
+The Outfit Transformer records the highest accuracy and ROC-AUC among the four models in this comparison. Among the tabular baselines, XGBoost has the highest ROC-AUC, while Random Forest has the highest accuracy.
 
-## 3. Four-Model Compatibility Evaluation (Held-Out Polyvore DISJOINT Test Set)
+Metric scope: The presentation supplies revised accuracy and ROC-AUC values only. Precision, recall, macro-F1, PR-AUC, inference latency and model-size figures are not re-estimated here. Do not infer revised values for those measures from the accuracy/ROC-AUC table.
+5. Key Platform Features
+A. Four-Model Compatibility Suite
+- Switchable model selection in Outfit Studio.
+- Logistic Regression as a linear baseline.
+- Random Forest as a 200-tree ensemble.
+- XGBoost as a gradient-boosted tree model.
+- Outfit Transformer as a PyTorch attention-based model.
+- Pairwise attention-based mismatch analysis is documented for identifying potentially conflicting garments.
+B. Weather-Aware Recommendations
+Open-Meteo provides weather and geocoding information, including temperature, feels-like temperature, precipitation, humidity, wind and weather codes.
 
-All models evaluated strictly on held-out test data from the official Polyvore DISJOINT split (2,000 balanced pairs):
+Documented contextual rules include:
+- Hot (above 26°C): disallow heavy outerwear and promote breathable layers.
+- Cold (below 13°C): prioritise coats, jackets and knitwear.
+- Rainy (precipitation above 0.3 mm): favour weather-resistant jackets and boots; penalise open or suede footwear.
+- Mild / warm: allow flexible multi-season combinations.
+C. Thirteen Occasion Profiles
+The occasion engine supports:
 
-| Model Architecture | Accuracy | Precision | Recall | Macro-F1 | ROC-AUC | PR-AUC | Inference Time (ms/sample) | Model Size (KB) |
-|---|---|---|---|---|---|---|---|---|
-| **Logistic Regression (Baseline)** | 0.5570 | 0.5560 | 0.5660 | 0.5570 | 0.5758 | 0.5776 | 0.008 ms | 1.5 KB |
-| **Random Forest (200 Trees)** | 0.5620 | 0.5822 | 0.4390 | 0.5553 | 0.5808 | 0.5887 | 0.125 ms | 13,808 KB |
-| **XGBoost (Gradient Boosted)** | **0.5570** | **0.5642** | **0.5010** | **0.5556** | **0.5858** | **0.5966** | 0.042 ms | 312 KB |
-| **Outfit Transformer (PyTorch Attention)** | **0.8120** | **0.8060** | **0.8240** | **0.8150** | **0.8670** | **0.8840** | 1.840 ms | 3,340 KB |
+College, College Presentation, Office, Job Interview, Formal Meeting, Casual Outing, Dinner, Party, Formal, Travel, Wedding / Festive, Sports / Outdoor, and Casual.
 
-*Metrics source: `backend/data/evaluation_metrics.json`. XGBoost provides the highest ROC-AUC (0.5858) and PR-AUC (0.5966) among tabular models while remaining 44x more compact than Random Forest.*
+The profiles define formality targets, preferred or discouraged garment types, and style-alignment notes.
 
----
+The documented recommendation score is:
 
-## 4. Key Platform Features
+Final Score = 0.50 × ML Compatibility + 0.30 × Occasion Score + 0.20 × Weather Score
 
-### A. Four-Model Compatibility Suite
-- Switchable directly inside `OutfitStudio.tsx` via the Model Selector chips.
-- Clear model descriptions indicating the active architecture and feature formulation.
-- Attention Mismatch Detection: Pinpoints conflicting items using pairwise attention weights.
+Standard outfit recommendations are composed from garments in the user's active wardrobe. Hypothetical items are kept separate in Gap Analysis.
+D. Wardrobe Gap Analysis
+- Audits category, colour-palette and occasion coverage.
+- Simulates hypothetical garments against the owned wardrobe.
+- Ranks candidates by the combinations and utility they could unlock.
+- Clearly labels candidates HYPOTHETICAL — NOT OWNED.
+The documented Wardrobe Utility Score is:
 
-### B. Live Weather-Aware Recommendations
-- Powered by the free **Open-Meteo API** (zero API keys required).
-- Fetches real-time temperature, feels-like, precipitation, humidity, wind, and WMO weather codes.
-- City search + quick selector pills (New York, London, Paris, Tokyo, Berlin, Mumbai) + HTML5 Geolocation detection.
-- Contextual weather filtering:
-  - **Hot (>26°C)**: Disallows heavy outerwear; promotes breathable single layers.
-  - **Cold (<13°C)**: Prioritizes coats, jackets, and knitwear.
-  - **Rainy (Precipitation > 0.3mm)**: Favors weather-resistant jackets and boots; penalizes open/suede footwear.
-  - **Mild / Warm**: Flexible multi-season combinations.
-
-### C. 13 Configurable Occasion Rules
-- Supports 13 defined occasions: `College`, `College Presentation`, `Office`, `Job Interview`, `Formal Meeting`, `Casual Outing`, `Dinner`, `Party`, `Formal`, `Travel`, `Wedding / Festive`, `Sports / Outdoor`, and `Casual`.
-- Configurable formality targets, preferred/discouraged garments, and style alignment notes.
-- Transparent Combined Ranking:
-  $$\text{Final Score} = 0.50 \times \text{ML Compatibility} + 0.30 \times \text{Occasion Score} + 0.20 \times \text{Weather Score}$$
-  Strictly composed from garments owned by the user.
-
-### D. AI Virtual Try-On Studio
-- Dedicated Virtual Try-On interface accessible via the sidebar navigation.
-- Asynchronous task processing (`queued` $\to$ `processing` $\to$ `completed` / `failed`) with live progress percentage.
-- Hardware Diagnostic Detector:
-  - Detects CUDA availability (`torch.cuda.is_available()`).
-  - Documents production requirements for full diffusion models (IDM-VTON / CatVTON: NVIDIA GPU with $\ge$ 12GB VRAM).
-  - In CPU environments, activates the high-precision CV Visualization Engine (torso contour detection, perspective alignment, lighting blend).
-- Privacy and Security:
-  - Uploaded portraits are isolated strictly to the user's active session.
-  - 1-Click Permanent Deletion wipes both uploaded photos and generated imagery immediately.
-  - Clear AI Visualization disclaimer: styling inspiration preview, not guaranteed physical fit.
-
-### E. Intelligent Wardrobe Gap Analysis
-- Dynamically audits user's actual wardrobe category distribution, palette neutrality, and occasion coverage.
-- Generates candidate garments to bridge specific detected voids (e.g. lack of formal footwear or presentation blazers).
-- Candidates are strictly stamped `"HYPOTHETICAL — NOT OWNED"` and never inserted into the database as real clothes.
-- Evaluates candidate combinations through the compatibility model (threshold $\ge 70.0$).
-- Transparent **Wardrobe Utility Score**:
-  $$\text{Utility Score} = 0.40 \times S_{\text{outfits}} + 0.25 \times S_{\text{occasion}} + 0.20 \times S_{\text{weather}} + 0.15 \times S_{\text{versatility}}$$
-
----
-
-## 5. Running the Application
-
-### Windows Concurrent Launcher
-From the project root:
-```powershell
+Utility = 0.40 × Outfit Score + 0.25 × Occasion Score + 0.20 × Weather Score + 0.15 × Versatility Score
+E. Virtual Try-On Preview
+The current implementation provides a local computer-vision visualisation workflow, including torso contour detection, perspective alignment and lighting blend.
+- Image validation and supported-category checks.
+- Asynchronous job states: queued → processing → completed / failed.
+- Session-scoped handling of uploaded and generated imagery.
+- Deletion controls and a disclaimer that the result is a styling preview, not a guaranteed fit simulation.
+Full diffusion-based virtual try-on (for example, IDM-VTON or CatVTON) remains a future enhancement and is not represented as a completed production feature.
+F. Persistence and Session Handling
+SQLite stores structured application data such as sessions, wardrobe items, saved outfits, feedback and dismissed gap records. The project documentation describes session-scoped data handling using an X-Session-ID header.
+6. Running the Application
+Windows
+From the project root, run:
 start_all.bat
-```
-This opens the FastAPI backend on `http://localhost:8000` and Vite frontend on `http://localhost:5173` in separate windows.
-
-### Automated Test Suite
-To run all 57 unit and integration tests:
-```powershell
+The launcher starts the FastAPI backend and Vite frontend in separate terminal windows. The documented local addresses are:
+- Backend: http://localhost:8000
+- Frontend: http://localhost:5173
+Backend tests
+Run the consolidated test suite using the project's configured Python environment:
 .\backend\.venv\Scripts\python.exe backend\tests\run_all_tests.py
-```
-**Current Test Status: 57 / 57 Tests Passing (100% Pass Rate).**
-
-### Frontend Typecheck & Build
-```powershell
+The supplied test execution recorded 57 passed, 0 failed, 0 errors and 0 skipped.
+Frontend typecheck and build
 cd frontend
 npm run typecheck
 npm run build
-```
-**Current Build Status: 0 TypeScript errors, production bundle built cleanly in ~7 seconds.**
+7. Repository Structure
+STYLEMEUP/
+├── backend/
+├── frontend/
+├── README.md
+├── MASTER_PROJECT_DOSSIER.md
+├── run_backend.bat
+├── run_frontend.bat
+└── start_all.bat
+The repository may contain additional project-specific data, model and test directories beneath backend/ and frontend/.
+8. Limitations and Future Work
+- Improve class-wise garment classification, especially for visually similar or under-represented categories.
+- Expand real-user evaluation and personalised preference learning.
+- Add stronger load, browser-compatibility and security testing.
+- Improve try-on realism with pose handling, cloth deformation and advanced generative models.
+- Continue strengthening production data persistence and privacy controls.
+9. Project Summary
+STYLEMEUP brings computer vision, outfit compatibility learning and contextual decision logic into one wardrobe-centred application. It aims to help users make better use of garments they already own through structured wardrobe data, compatibility evaluation, weather- and occasion-aware recommendations, and utility-based gap analysis.
